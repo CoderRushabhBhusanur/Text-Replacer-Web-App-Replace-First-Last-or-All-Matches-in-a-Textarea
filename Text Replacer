@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Task 5 – Replace Text</title>
+<style>
+    body{
+
+     margin: 10%;
+    /* border: 2px solid silver; */
+    padding: 10%;
+    text-align: center;
+    /* background-image:"C:\Users\rames\Downloads\spiderman.jpeg"; */
+    background-color: aliceblue;
+    background-image: url('spiderman.jpeg');
+    }
+    textarea{
+        background-color: .rgb(183, 183, 221);
+    }
+</style>
+</head>
+<body>
+<textarea id="txt" rows="5" cols="40"></textarea><br><br>
+<p>Find: <input type="text" id="find"></p>
+Replace: <input type="text" id="rep"><br><br>
+<button onclick="replaceFirst()">Replace First</button>
+<button onclick="replaceAll()">Replace All</button>
+<button onclick="replaceLast()">Replace Last</button>
+
+<div id="preview" style="margin-top:10px;white-space:pre-wrap;border:1px solid #ccc;padding:6px;"></div>
+
+<script>
+const textarea = document.getElementById('txt');
+const preview = document.getElementById('preview');
+function update(){ preview.textContent = textarea.value; }
+update();
+
+function replaceFirst(){
+  const f = document.getElementById('find').value;
+  const r = document.getElementById('rep').value;
+  const index = textarea.value.indexOf(f);
+  if(index>=0){
+    textarea.value = textarea.value.substring(0,index) + r +
+                     textarea.value.substring(index + f.length);
+    update();
+  }
+}
+
+function replaceAll(){
+  const f = document.getElementById('find').value;
+  const r = document.getElementById('rep').value;
+  textarea.value = textarea.value.split(f).join(r);
+  update();
+}
+
+ function replaceLast() {
+    const f = document.getElementById('find').value;
+    const r = document.getElementById('rep').value;
+    const text = textarea.value;
+    const index = text.lastIndexOf(f); // find last occurrence
+
+    if (index >= 0) {
+      textarea.value = text.substring(0, index) + r + text.substring(index + f.length);
+      update();
+    }
+  }
+
+textarea.addEventListener('input', update);
+</script>
+</body>
+</html>
+
